@@ -13,6 +13,7 @@ Program Objects for Tridium Niagara N4 (4.15) and AX (3.5–3.8).
 | SetFlagAudit | v1.03 (N4) | Reports the flags on chosen slots (e.g. `set`, `fallback`) of every component found (component or BQL search), to Results and a CSV. |
 | SetFlagEditor | v1.03 (N4) | Same search as SetFlagAudit, then adds, removes or resets those slot flags. Reverse undoes it. |
 | SlotRenamerDisplayName | v1.02 (N4) | Changes slot display names (e.g. the `set` action → "Set Setpoint") on every point found; `*` wildcards on point names, per-point rules. Reverse undoes it. |
+| AutoTest / AutoTestRunner | v2.23 / v1.09 (N4) | **Guides only** (the programs are distributed separately). AutoTest runs a 9-stage functional test on a VAV (zone sensor, damper, airflow, reheat, perimeter heat) with timed overrides it hands back at the end; AutoTestRunner runs them in batches overnight, brings the AHUs on, and writes one summary CSV per batch. `AutoTest/` holds the two user guides and the site deployment guide (PDF). |
 
 The tools (ForceRemove, ComponentCopier, Linker, Mailer, SetFlagEditor,
 SlotRenamerDisplayName) have a Dry Run action;
@@ -38,6 +39,8 @@ Linker/
 
 The N4 and AX versions share one guide (see its AX notes). Programs without an
 AX version have only the N4 files.
+
+`AutoTest/` is the exception: it holds only the guides (PDF), no code or bog.
 
 ## Using a program
 
