@@ -14,7 +14,7 @@ Program Objects for Tridium Niagara N4 (4.15) and AX (3.5–3.8).
 | SetFlagEditor | v1.03 (N4) | Same search as SetFlagAudit, then adds, removes or resets those slot flags. Reverse undoes it. |
 | SlotRenamerDisplayName | v1.02 (N4) | Changes slot display names (e.g. the `set` action → "Set Setpoint") on every point found; `*` wildcards on point names, per-point rules. Reverse undoes it. |
 | AutoTest / AutoTestRunner | v2.31 / v1.18 (N4) | **Guides only** (the programs are distributed separately). AutoTest runs a 9-stage functional test on a VAV (zone sensor, damper, airflow, reheat, perimeter heat) with timed overrides it hands back at the end; AutoTestRunner runs them in batches overnight, brings the AHUs on, and writes one summary CSV per batch. `AutoTest/` holds the two user guides and the site deployment guide (PDF). |
-| Training | - | Training handouts, no code. `TuningPolicies_Explained_Simply` explains polling, tuning policies, COV, writes and why test stages wait one poll cycle, in plain language (PDF to print, Markdown to read on GitHub). |
+| Training | - | Training handouts, no code. `TuningPolicies_Explained_Simply` explains polling, tuning policies, COV, writes and why test stages wait one poll cycle. `JACE_Memory_Explained_Simply` explains the JACE's memory areas (heap, Metaspace, Code Cache, RAM Disk), garbage collection, what causes a low-heap warning and how to fix it. Both in plain language (PDF to print, Markdown to read on GitHub). |
 
 The tools (ForceRemove, ComponentCopier, Linker, Mailer, SetFlagEditor,
 SlotRenamerDisplayName) have a Dry Run action;
