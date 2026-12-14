@@ -1,0 +1,92 @@
+HistoryExport v1.00 - Slot Sheet
+================================
+
+Imports
+-------
+  ADD on the Imports tab:  Module history-rt   Package javax.baja.history
+  (javax.baja.sys, javax.baja.status, java.util are there by default;
+  every other class is written out in full.)
+
+Already on every Program (leave as is)
+--------------------------------------
+  code      program:ProgramCode   Frozen
+  execute   Action                Frozen. Does nothing here - you can set
+                                  its Hidden flag.
+
+Slots, grouped by type
+----------------------
+Flags: s = Summary, r = Read Only. Integers: 0 = the default shown.
+
+baja:Ord
+  Name          Default               Flags  Config
+  ------------  --------------------  -----  ------
+  listFile      (blank)                      display "History List File (optional)"
+  outputFolder  file:^HistoryExport          display "Output Folder"
+  logFilePath   (blank = file:^logs/HistoryExport.log)
+                                             display "Log File"
+
+baja:AbsTime
+  Name       Default  Flags  Config
+  ---------  -------  -----  ------
+  startDate  null             display "Start (null = Days Back before End)"
+  endDate    null             display "End (null = now)"
+
+baja:Boolean
+  Name           Default  Flags  Config
+  -------------  -------  -----  ------
+  skipBadStatus  true            display "Skip Bad-Status Records"
+  splitByUnit    true            display "One CSV per Unit"
+  running        false    r s    display "Running"
+
+baja:Integer
+  Name             Default  Flags  Config
+  ---------------  -------  -----  ------
+  daysBack         365             min=0, fieldWidth=5; display "Days Back (0 = 365)"
+  intervalMinutes  60              min=0, fieldWidth=5; display "Interval Minutes (0 = 60)"
+  maxArchives      10              min=0, fieldWidth=5; display "# of Archives Kept (0 = All)"
+
+baja:DynamicEnum
+  Name    Default  Flags  Config
+  ------  -------  -----  ------
+  rollup  (none)          none - the program fills in Average / Last / Min / Max
+                          on start; display "Rollup"
+
+baja:String
+  Name          Default               Flags  Config
+  ------------  --------------------  -----  ------
+  version       (set by the program)  r      fieldWidth=12
+  quickGuide    (set by the program)  r      multiLine=true, fieldWidth=80
+  status        (blank)               r s    multiLine=true, fieldWidth=100
+  statusWindow  (blank)               r s    multiLine=true, fieldWidth=140
+  histories     (blank)                      multiLine=true, fieldWidth=120;
+                                             display "Histories (file : history, ...)"
+
+program:ProgramAction  (all void / no argument)
+  Name           Config
+  -------------  ------
+  export         display "Export"
+  dryRun         display "Dry Run"
+  listHistories  display "List Histories"
+  cancel         display "Cancel"
+
+(3 Ords + 2 AbsTimes + 3 Booleans + 3 Integers + 1 DynamicEnum + 5 Strings + 4 Actions
+= 21.)
+
+After adding the slots: paste the code, compile, Save. On start the program
+fills the rollup list and sorts its own property sheet (no Reorder needed):
+about: version, quickGuide; last run: status, running, statusWindow; what to
+export: histories, listFile, splitByUnit; range and rollup: daysBack, startDate, endDate,
+intervalMinutes, rollup, skipBadStatus; files: outputFolder, maxArchives,
+logFilePath.
+
+What goes in histories
+----------------------
+  One line per CSV file:  <file name> : <history>, <history>, ...
+    VAV_101 : /BXXXXX/VAV_101_ZoneTemp, /BXXXXX/VAV_101_Flow, /BXXXXX/VAV_101_Dmpr
+  Building once, then the points (applies to the lines below it):
+    building = BXXXXX
+    AHU : AHU*ReturnTemp, AHU*SupplyTemp
+  One file per unit:
+    VAV_{unit} : /BXXXXX/VAV_{unit}_ZoneTemp, /BXXXXX/VAV_{unit}_Flow, /BXXXXX/VAV_{unit}_Dmpr
+  Run List Histories first for the exact ids (/station/history name), then
+  Dry Run before Export.
